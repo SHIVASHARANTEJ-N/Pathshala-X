@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathshala-X</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Pathshala-X</h1>
+        <p>Your AI Learning Assistant</p>
+    </header>
+    
+    <main>
+        <section id="input-section">
+            <h2>Ask a Question or Upload Learning Material</h2>
+            <form id="question-form">
+                <textarea id="question" placeholder="Type your question here..." required></textarea>
+                <input type="file" id="file-upload" accept=".pdf">
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+        
+        <section id="output-section">
+            <h2>AI Explanation</h2>
+            <div id="explanation"></div>
+            <audio id="audio-explanation" controls></audio>
+            <video id="video-explanation" width="320" height="240" controls>
+                <source src="videos/explanation.mp4" type="video/mp4">
+            </video>
+        </section>
+    </main>
+    
+    <footer>
+        <p>© 2023 Pathshala-X. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
