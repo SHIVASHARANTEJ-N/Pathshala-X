@@ -1,70 +1,60 @@
-# 🚀 Pathshala-X – AI Powered Smart Learning Platform
+# Pathshala-X
 
-## 📌 Project Status
+A learning assistant for students. A student enters a question and an answer, and Pathshala-X explains the answer in simple words, translates the explanation into the student's own language, and turns it into a short narrated video.
 
-⚠️ This repository is currently under maintenance and restructuring.
+## Features
 
-The project is being cleaned, optimized, and organized for a complete source code release. The full project files, proper folder structure, documentation, and setup instructions will be uploaded within the next week.
+- **AI explanation.** Sends the question and answer to an AI model and shows a clear explanation, with a typing indicator while it loads.
+- **Translation.** Translates the explanation into the language the student picks and shows it under the original.
+- **Video explanation.** Converts the explanation into speech and builds a short video that plays inside the page.
+- **File preview.** Shows a preview of an uploaded image or PDF before it is used.
 
----
+## How it works
 
-## 🧠 About Pathshala-X
+The project has two parts:
 
-Pathshala-X is an AI-powered smart learning platform designed to improve the learning experience through intelligent educational tools and personalized assistance.
+1. **Front end** (`index.html`, `style.css`, `script.js`). A single page that collects the question and answer and shows the results.
+2. **API server** (Node.js with Express, port 3000). The front end calls three endpoints on it:
 
-### Planned Features
+   | Endpoint | What it does |
+   |---|---|
+   | `POST /api/explain` | Returns an AI explanation of the answer |
+   | `POST /api/translate` | Translates the explanation into the chosen language |
+   | `POST /api/video` | Creates a narrated video of the explanation and returns its URL |
 
-- 🤖 AI-powered learning assistant
-- 📚 Personalized learning experience
-- 📝 AI-based quiz generation
-- 📊 Student progress tracking and analytics
-- 👤 User authentication and profiles
-- 📂 Course and study material management
-- 🎯 Interactive learning dashboard
+The server reaches the AI models through the OpenRouter API. Speech is generated with gTTS, and the video is put together with FFmpeg.
 
----
+## Built with
 
-## 🛠️ Technology Stack
+- HTML, CSS, JavaScript
+- Tailwind CSS
+- Node.js and Express
+- OpenRouter API
+- gTTS and FFmpeg (through `fluent-ffmpeg`)
+- Multer and `pdf-parse` for file uploads and PDF text
 
-### Frontend
-- React.js
-- HTML5
-- CSS3
-- JavaScript
+## How to run
 
-### Backend
-- Python
-- FastAPI / Flask
+1. Clone the repository:
 
-### Database
-- MongoDB / MySQL
+   ```
+   git clone https://github.com/SHIVASHARANTEJ-N/Pathshala-X.git
+   cd Pathshala-X
+   ```
 
-### AI Integration
-- Generative AI APIs and intelligent learning models
+2. Install the dependencies:
 
----
+   ```
+   npm install
+   ```
 
-## 📂 Repository Update Timeline
+3. Get an API key from [OpenRouter](https://openrouter.ai) and give it to the server as an environment variable. Do not write the key into any file that is committed.
 
-The upcoming update will include:
+4. Start the API server on port 3000, then open `index.html` in a browser.
 
-- Complete and cleaned source code
-- Proper project folder structure
-- Installation and setup guide
-- API documentation
-- Database schema
-- Screenshots and demo
+## Author
 
-Expected update: **Within one week**
+Shiva Sharan Tej Nallamalli
 
----
-
-## 👨‍💻 Developer
-
-**Shiva Sharan Tej N**
-
-CSE Student | AI & Data Science Enthusiast | Python Developer | Full Stack Learner
-
----
-
-⭐ The complete version of Pathshala-X will be available soon.
+- GitHub: [SHIVASHARANTEJ-N](https://github.com/SHIVASHARANTEJ-N)
+- LinkedIn: [shiva-sharan-tej-nallamalli](https://www.linkedin.com/in/shiva-sharan-tej-nallamalli/)
